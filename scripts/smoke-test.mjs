@@ -6,6 +6,7 @@ import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 import { verifySeo } from './verify-seo.mjs'
 import { verifyStaticLocaleMessages } from './verify-locale-delivery.mjs'
+import { verifySiteLoading } from './verify-site-loading.mjs'
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const outputRoot = resolve(projectRoot, '.output', 'server')
@@ -221,6 +222,7 @@ async function verifyServer () {
     await verifyHttpSurfaces()
     await verifyStaticLocaleMessages(baseUrl)
     await verifySeo(baseUrl)
+    await verifySiteLoading(baseUrl)
   } catch (error) {
     failure = error
     throw error

@@ -72,7 +72,7 @@ const changeColorMode = (mode: 'light' | 'dark') => {
         </span>
       </span>
     </span>
-    <Teleport to="body">
+    <Teleport to="#teleports">
       <Transition name="night-dim">
         <div
           v-if="fluttering"

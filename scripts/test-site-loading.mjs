@@ -115,6 +115,15 @@ test('stylesheet deferral does not rewrite preload links or tags inside scripts 
   assert.equal(deferPageStyles(original), original)
 })
 
+test('disabled links for inlined CSS are preserved without blocking stylesheet activation', () => {
+  for (const attr of ['disabled', 'DISABLED=""', 'disabled="disabled"']) {
+    const link = `<link rel="stylesheet" ${attr} href="/inlined.css">`
+    assert.equal(deferPageStyles(link), link)
+  }
+  const active = '<link rel="stylesheet" title="not disabled" href="/active.css">'
+  assert.match(deferPageStyles(active), /data-site-loading-media="all"/)
+})
+
 test('Vue readiness waits for deferred styles to be activated, while the dialog already exists', async () => {
   const p = fixture({ deferredStyle: true })
   assert.ok(p.controller.stylesReady, 'the readiness bridge needs a real stylesheet promise')
