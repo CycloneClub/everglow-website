@@ -6,6 +6,9 @@ export function deferPageStyles (markup: string) {
     if (!/^<link\b/i.test(tag) || /\sdata-site-loading-media\s*=/i.test(tag)) { return tag }
     const rel = tag.match(/\srel\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i)
     if ((rel?.[1] ?? rel?.[2] ?? rel?.[3])?.toLowerCase() !== 'stylesheet' || !/\shref\s*=/i.test(tag)) { return tag }
+    // Nuxt leaves a disabled link for CSS already inlined into the response.
+    // It will never dispatch load/error. Ignore words inside quoted values.
+    if (/\sdisabled(?=[\s=/>])/i.test(tag.replace(/"[^"]*"|'[^']*'/g, ''))) { return tag }
     const mediaAttribute = /\smedia\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i
     const match = tag.match(mediaAttribute)
     const media = (match?.[1] ?? match?.[2] ?? match?.[3] ?? 'all').replace(/"/g, '&quot;')

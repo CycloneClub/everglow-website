@@ -115,7 +115,7 @@ export function startSiteLoading () {
     if (!number || !bar || !fill) { return }
     elements = { root, number, bar, fill }
     scenePainted = root.getAttribute('data-home-scene') !== 'true'
-    expected = new Set(Array.from(document.head.querySelectorAll('script[src], link[rel="stylesheet"], link[rel="modulepreload"], link[rel="preload"]'))
+    expected = new Set(Array.from(document.head.querySelectorAll('script[src], link[rel="stylesheet"]:not([disabled]), link[rel="modulepreload"], link[rel="preload"]'))
       .map(element => element.src || element.href).filter(Boolean).map(absolute))
     previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'

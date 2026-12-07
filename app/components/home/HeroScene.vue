@@ -26,6 +26,7 @@ const sceneCanvas = ref<HTMLCanvasElement>()
 const waterCanvas = ref<HTMLCanvasElement>()
 const debug = ref('')
 const debugging = ref(false)
+const staticScene = ref(false)
 let activateScene = () => {}
 let deactivateScene = () => {}
 let cleanupScene = () => {}
@@ -142,7 +143,15 @@ onMounted(() => {
       }
       if (active) { loop.start() }
     }
-  }).catch(console.error)
+  }).catch(async (error) => {
+    if (disposed) { return }
+    console.error(error)
+    renderer = undefined
+    loop.stop()
+    staticScene.value = true
+    await nextTick()
+    if (!disposed) { emit('ready') }
+  })
 
   cleanupScene = () => {
     disposed = true
@@ -159,6 +168,7 @@ onMounted(() => {
   <section
     ref="root"
     class="hero-scene"
+    :class="{ 'hero-scene--static': staticScene }"
   >
     <canvas
       ref="sceneCanvas"
@@ -189,6 +199,12 @@ onMounted(() => {
     // Night-sky base shown until the menu scene assets finish loading.
     background: #070b1e;
     isolation: isolate;
+  }
+
+  .hero-scene--static {
+    background: #070b1e url('/images/hero/menu/bg.png') center / cover no-repeat;
+
+    canvas { visibility: hidden; }
   }
 
   .hero-scene__canvas {
