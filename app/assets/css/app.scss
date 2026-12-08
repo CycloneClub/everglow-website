@@ -12,6 +12,15 @@
 	--font-weight--bold: 600;
 
 	--header-height: 5rem;
+
+	// Shared starfield texture, layered on top of a solid background color.
+	// Fixed pixel tiling only: no viewport units, safe with mobile address bars.
+	--starfield-image:
+		radial-gradient(circle, var(--everglow-star-color) 1px, transparent 1.5px),
+		radial-gradient(circle, var(--everglow-star-color) 1px, transparent 1.5px),
+		radial-gradient(circle, var(--everglow-star-color) 0.5px, transparent 1px);
+	--starfield-size: 260px 260px, 340px 340px, 180px 180px;
+	--starfield-position: 20px 40px, 150px 200px, 90px 120px;
 }
 
 :root:lang(zh-HK) {
@@ -20,8 +29,7 @@
 	--font-family-article-code: 'JetBrains Mono', 'Sarasa Mono HC', 'Sarasa Mono SC', Menlo, Monaco, 'Courier New', Courier, monospace;
 }
 
-html,
-body {
+html {
 	background-color: var(--everglow-background-color);
 }
 

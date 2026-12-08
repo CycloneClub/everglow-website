@@ -89,6 +89,7 @@ if (import.meta.server && ogImages?.[0] && ['/', '/en-us', '/zh-hk'].includes(ro
 
 <template>
   <div id="everglow">
+    <CommonPageBackdrop />
     <CommonHeader />
     <CommonNavigationProgress />
     <CommonMain>

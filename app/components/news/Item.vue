@@ -72,7 +72,8 @@ const handleClickLink = () => {
     margin-top: 40px;
     border-radius: 10px;
     overflow: hidden;
-    background-color: var(--everglow-white);
+    background-color: var(--everglow-trans-white-2);
+    backdrop-filter: blur(12px);
     box-shadow: var(--shadow);
 
     // animation:

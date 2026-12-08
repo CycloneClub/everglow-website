@@ -106,7 +106,7 @@ const cards = computed(() => {
     padding: calc(var(--header-height) + 1.25rem) max(1.5rem, 7vw)
       max(2rem, 6vh);
     color: var(--everglow-black);
-    background: var(--everglow-white);
+    border-top: 1px solid var(--everglow-trans-blue-1);
   }
 
   .home-news__inner {
