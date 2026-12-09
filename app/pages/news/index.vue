@@ -22,9 +22,6 @@ const { data: list } = await useAsyncData(path, () =>
       <h1 class="news-hero-title">
         {{ t('head.subtitles.news') }}
       </h1>
-      <p class="news-hero-description">
-        {{ t('head.descriptions.news') }}
-      </p>
     </header>
     <NewsList>
       <NewsItem
@@ -59,14 +56,6 @@ const { data: list } = await useAsyncData(path, () =>
         border-radius: 2px;
         background: linear-gradient(to right, var(--everglow-blue-5), transparent);
       }
-    }
-
-    .news-hero-description {
-      margin-top: 1.25rem;
-      font-family: var(--font-family-article-body);
-      font-size: 1.0625rem;
-      line-height: 1.8;
-      color: var(--everglow-font-color-1);
     }
   }
 
