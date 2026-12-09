@@ -211,19 +211,16 @@ onBeforeUnmount(stop)
     :style="animated ? { height } : undefined"
     :aria-label="text(atlasCopy.title)"
   >
-    <div class="atlas-sheet">
+    <div
+      class="atlas-sheet"
+      :style="{ opacity: paperVisibility }"
+    >
       <div
         ref="stage"
         class="atlas-stage"
       >
         <div
           class="atlas-paper"
-        />
-        <div
-          v-if="animated"
-          class="atlas-veil"
-          :style="{ opacity: 1 - paperVisibility }"
-          aria-hidden="true"
         />
         <div
           class="atlas-grain"
