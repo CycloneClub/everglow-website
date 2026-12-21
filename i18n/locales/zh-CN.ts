@@ -7,16 +7,16 @@ export default {
       '下载流光无际（Everglow），踏入绚丽的泰拉瑞亚新世界。',
   },
   'meta': {
-    'team': '逐梦孤舟制作组',
+    'team': '孤舟逐梦制作组',
   },
   'head': {
     'fulltitle': '流光无际 - 泰拉瑞亚模组',
     'fulltitle2': '官方网站',
     'title': '流光无际',
     'descriptions': {
-      news: '阅读流光无际模组的开发日志、版本动态和内容预览，了解逐梦孤舟制作组的最新进展。',
+      news: '阅读流光无际模组的开发日志、版本动态和内容预览，了解孤舟逐梦制作组的最新进展。',
       docs: '查阅流光无际模组的安装教程、玩法指南和开发指南，开始探索与创作。',
-      about: '了解流光无际背后的逐梦孤舟制作组，查看团队介绍、联系方式、社区入口和参与方式。',
+      about: '了解流光无际背后的孤舟逐梦制作组，查看团队介绍、联系方式、社区入口和参与方式。',
     },
     'subtitles': {
       'news': '新闻',
@@ -29,7 +29,7 @@ export default {
     'footer': {
       introduction: '流光无际是 {game} 的扩展模组，本网站为其官方网站。',
       gameCopyright: 'Terraria 及其所有内容的版权归 Re-Logic 所有。',
-      copyright: '© {year} 逐梦孤舟制作组',
+      copyright: '© {year} 孤舟逐梦制作组',
     },
     'header': {
       'openMenu': '打开菜单',
