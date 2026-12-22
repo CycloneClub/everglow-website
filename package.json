@@ -40,7 +40,7 @@
 		"@nuxt/image": "^2.2.1",
 		"@nuxtjs/color-mode": "^4.2.0",
 		"@nuxtjs/i18n": "^10.8.0",
-		"@nuxtjs/seo": "6.2.0",
+		"@nuxtjs/seo": "6.2.1",
 		"@resvg/resvg-js": "2.6.2",
 		"@types/three": "^0.187.0",
 		"@typescript-eslint/parser": "^8.75.0",
