@@ -52,7 +52,7 @@
 		"nuxt": "^4.7.1",
 		"playwright-core": "1.66.1",
 		"sass-embedded": "^1.108.2",
-		"satori": "0.47.1",
+		"satori": "0.67.1",
 		"typescript": "^6.0.3",
 		"vite-plugin-eslint2": "5.3.0",
 		"vue-router": "^5.7.6",
