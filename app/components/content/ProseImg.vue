@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { NuxtImg } from '#components'
 import VueEasyLightbox from 'vue-easy-lightbox/external-css'
 import 'vue-easy-lightbox/external-css/vue-easy-lightbox.css'
 
@@ -22,6 +23,7 @@ const source = computed(() => {
   }
   return props.src
 })
+const useOriginal = ref(false)
 const visible = ref(false)
 const previewStyle = ref<Record<string, string>>({})
 const previewWidth = ref(0)
@@ -43,13 +45,18 @@ function sizePreview (event: Event) {
   }
 }
 
-watch(source, () => { visible.value = false })
+watch(source, () => {
+  useOriginal.value = false
+  visible.value = false
+})
 onDeactivated(() => { visible.value = false })
 </script>
 
 <template>
-  <NuxtImg
-    v-bind="$attrs"
+  <component
+    :is="useOriginal ? 'img' : NuxtImg"
+    :key="source"
+    v-bind="useOriginal ? { ...$attrs, srcset: undefined, sizes: undefined } : $attrs"
     :src="source"
     :alt="alt"
     :title="title ?? (alt || undefined)"
@@ -59,6 +66,7 @@ onDeactivated(() => { visible.value = false })
     role="button"
     tabindex="0"
     :aria-label="alt || source"
+    @error="useOriginal = true"
     @click.prevent.stop="openPreview"
     @keydown.enter.prevent="openPreview"
     @keydown.space.prevent="openPreview"
