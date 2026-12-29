@@ -1,4 +1,6 @@
+import type { Langs } from '../../shared/types/i18n'
 import { startSiteLoading } from '../../app/utils/site-loading-bootstrap.js'
+import { isLocalizedHome } from '../../shared/utils/seo.ts'
 
 export function deferPageStyles (markup: string) {
   // Protect opaque text blocks; only actual external stylesheet tags change.
@@ -33,15 +35,23 @@ const styles = `
 @media(prefers-reduced-motion:reduce){.site-loading,.site-loading::backdrop{transition:none}}
 `
 
+// The dialog is sent before the client loads the locale dictionary.
+const loadingCopy = {
+  'zh-cn': { lang: 'zh-Hans', label: '页面加载进度', loading: '正在载入' },
+  'zh-hk': { lang: 'zh-Hant', label: '頁面載入進度', loading: '正在載入' },
+  'en-us': { lang: 'en', label: 'Page loading progress', loading: 'Loading' },
+  'ja-jp': { lang: 'ja', label: 'ページの読み込み状況', loading: '読み込み中' },
+  'ko-kr': { lang: 'ko', label: '페이지 로딩 진행률', loading: '불러오는 중' },
+  'ru-ru': { lang: 'ru', label: 'Ход загрузки страницы', loading: 'Загрузка' },
+} satisfies Record<Langs, { lang: string, label: string, loading: string }>
+
 export function renderSiteLoading (path: string) {
-  const english = /^\/en-us(?:\/|$)/.test(path)
-  const traditional = /^\/zh-hk(?:\/|$)/.test(path)
-  const label = english ? 'Page loading progress' : traditional ? '頁面載入進度' : '页面加载进度'
-  const loading = english ? 'Loading' : traditional ? '正在載入' : '正在载入'
-  const home = /^\/(?:en-us|zh-hk|zh-cn)?\/?$/.test(path)
+  const prefix = path.split('/')[1] as Langs
+  const { lang, label, loading } = Object.hasOwn(loadingCopy, prefix) ? loadingCopy[prefix] : loadingCopy['zh-cn']
+  const home = isLocalizedHome(path)
   return {
     head: `<style id="site-loading-style">${styles}</style><script id="site-loading-bootstrap">(${startSiteLoading.toString()})()</script><noscript><style>#site-loading{display:none!important}</style></noscript>`,
-    bodyPrepend: `<dialog id="site-loading" class="site-loading" lang="${english ? 'en' : traditional ? 'zh-Hant' : 'zh-Hans'}" open tabindex="-1" aria-label="${label}" data-home-scene="${home}">
+    bodyPrepend: `<dialog id="site-loading" class="site-loading" lang="${lang}" open tabindex="-1" aria-label="${label}" data-home-scene="${home}">
       <div class="site-loading__content">
         <div class="site-loading__progress">
           <div class="site-loading__readout" aria-hidden="true"><span>${loading}</span><span class="site-loading__value"><span data-loading-number>00</span><small>%</small></span></div>

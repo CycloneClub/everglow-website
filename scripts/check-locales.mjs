@@ -13,7 +13,7 @@ try {
   const hydrated = () => page.waitForFunction(() => document.querySelector('#__nuxt')?.__vue_app__?.config.globalProperties.$nuxt?.isHydrating === false)
   const switchToKorean = async () => {
     await page.locator('.everglow-chooser').hover()
-    await page.locator('.options-content span').filter({ hasText: '한국어' }).click()
+    await page.locator('.options-content a[hreflang="ko-kr"]').click()
   }
 
   await page.goto(`${baseURL}/ja-jp/about`)
@@ -42,7 +42,8 @@ try {
   await hydrated()
   await switchToKorean()
   await page.waitForURL('**/ko-kr')
-  await page.waitForFunction(() => document.documentElement.lang.toLowerCase() === 'ko-kr' && document.body.textContent.includes('한 그루의 나무'))
+  await page.locator('html[lang="ko-kr" i] .world-atlas[aria-label="위그드라실"]').waitFor()
+  assert.equal(await page.locator('#home-videos-title').innerText(), '동영상')
   const cards = await page.locator('.home-news__card[href]').evaluateAll(elements => elements.map(element => element.getAttribute('href')))
   assert.equal(cards.length, 3)
   assert.ok(cards.every(href => href.startsWith('/ko-kr/news/')))
@@ -58,7 +59,7 @@ try {
   await page.goto(`${baseURL}/ko-kr/about`)
   await hydrated()
   await page.locator('.everglow-chooser').hover()
-  await page.locator('.options-content span').filter({ hasText: 'Русский' }).click()
+  await page.locator('.options-content a[hreflang="ru-ru"]').click()
   await page.waitForURL('**/ru-ru/about')
   await page.waitForFunction(() => document.documentElement.lang.toLowerCase() === 'ru-ru')
   await page.getByRole('heading', { name: /Кодекс поведения/ }).waitFor()
@@ -84,7 +85,8 @@ try {
 
   await page.goto(`${baseURL}/ru-ru`)
   await hydrated()
-  await page.waitForFunction(() => document.body.textContent.includes('Одно дерево. Множество миров.'))
+  await page.locator('.world-atlas[aria-label="Иггдрасиль"]').waitFor()
+  assert.equal(await page.locator('#home-videos-title').innerText(), 'Видео')
   const russianCards = await page.locator('.home-news__card[href]').evaluateAll(elements => elements.map(element => element.getAttribute('href')))
   assert.equal(russianCards.length, 3)
   assert.ok(russianCards.every(href => href.startsWith('/ru-ru/news/')))

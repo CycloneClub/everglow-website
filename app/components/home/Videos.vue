@@ -3,13 +3,19 @@ import type { BilibiliVideoFeed } from '#shared/types/bilibili'
 import { featuredBilibiliVideos } from '#shared/data/bilibili'
 import { siteLinks } from '#shared/data/links'
 
-const { t, locale } = useI18n()
+const { t, te, locale } = useI18n()
 const { data: feed } = useLazyFetch<BilibiliVideoFeed>('/api/bilibili-videos', {
   server: false,
   default: (): BilibiliVideoFeed => ({ videos: featuredBilibiliVideos, source: 'featured', updatedAt: null }),
 })
 const failedCovers = ref<Record<string, boolean>>({})
-const videos = computed(() => feed.value?.videos?.length ? feed.value.videos : featuredBilibiliVideos)
+const videos = computed(() => {
+  const items = feed.value?.videos?.length ? feed.value.videos : featuredBilibiliVideos
+  return items.map((video) => {
+    const key = `home.videos.titles.${video.bvid}`
+    return te(key) ? { ...video, title: t(key) } : video
+  })
+})
 function formatDate (date: string) {
   return new Intl.DateTimeFormat(locale.value, { year: 'numeric', month: '2-digit', day: '2-digit', timeZone: 'Asia/Shanghai' }).format(new Date(date))
 }

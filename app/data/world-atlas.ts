@@ -81,7 +81,7 @@ export const atlasLayers = [
       },
       {
         id: 'squamous-shell',
-        name: words('龙鳞古壳', '龍鱗古殼', 'Squamous Shell', 'Squamous Shell', 'Squamous Shell', 'Squamous Shell'),
+        name: words('龙鳞古壳', '龍鱗古殼', 'Squamous Shell', 'Squamous Shell', 'Squamous Shell', 'Чешуйчатый панцирь'),
         framed: true,
         artwork: {
           width: 342, height: 152,

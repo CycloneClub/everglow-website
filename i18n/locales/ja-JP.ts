@@ -85,6 +85,13 @@ export default {
       'more': '動画をもっと見る',
       'watch': '視聴する',
       'newTab': '新しいタブで開く',
+      'titles': {
+        BV1ABQGBqEoW: 'Lantern Moon 第15波のボスがドロップする武器を紹介',
+        BV1M26zBdEpK: '【Everglow】Lantern Moonイベントを一新',
+        BV1Qx4y1y7RA: 'Everglow Mod：新コンテンツとエフェクトの改善',
+        BV1Wg4y1s7ja: '【Everglow】武器アップデート：棍棒、パチンコなど',
+        BV1Me411N7sZ: 'クリスタルの頭蓋骨で強化した魔法書',
+      },
     },
     'lore': {
       'eyebrow': '世界観',

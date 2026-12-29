@@ -87,6 +87,7 @@ export type I18nLocale = {
       more: string
       watch: string
       newTab: string
+      titles?: Record<string, string>
     }
     lore: {
       eyebrow: string

@@ -100,6 +100,24 @@ test('every route receives an independent localized dialog and early script', ()
   assert.match(renderSiteLoading('/en-us').bodyPrepend, /data-home-scene="true"/)
 })
 
+test('localized loading dialogs use the page language and wait for the scene only on homepages', () => {
+  for (const [locale, lang, label, loading] of [
+    ['ja-jp', 'ja', 'ページの読み込み状況', '読み込み中'],
+    ['ko-kr', 'ko', '페이지 로딩 진행률', '불러오는 중'],
+    ['ru-ru', 'ru', 'Ход загрузки страницы', 'Загрузка'],
+  ]) {
+    const home = renderSiteLoading(`/${locale}`).bodyPrepend
+    const article = renderSiteLoading(`/${locale}/news/2026-12-31`).bodyPrepend
+    for (const html of [home, article]) {
+      assert.ok(html.includes(`lang="${lang}"`))
+      assert.ok(html.includes(`aria-label="${label}"`))
+      assert.ok(html.includes(`<span>${loading}</span>`))
+    }
+    assert.match(home, /data-home-scene="true"/)
+    assert.match(article, /data-home-scene="false"/)
+  }
+})
+
 test('application styles cannot block the loading screen first paint and retain a no-JS fallback', () => {
   const original = '<link rel="stylesheet" href="/page.vue?type=style&amp;index=0" crossorigin integrity="hash">'
   const result = deferPageStyles(original)

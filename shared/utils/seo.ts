@@ -14,6 +14,14 @@ export function seoPath (path: string): string {
   return path.replace(/^\/zh-cn(?=\/|$)/, '').replace(/\/$/, '') || '/'
 }
 
+export function isLocalizedHome (path: string): boolean {
+  return /^\/(?:zh-cn|zh-hk|en-us|ja-jp|ko-kr|ru-ru)?\/?$/.test(path)
+}
+
+export function isContentArticle (path: string): boolean {
+  return /^(?:\/(?:zh-cn|zh-hk|en-us|ja-jp|ko-kr|ru-ru))?\/(?:news|docs)\/.+/.test(path)
+}
+
 export function canonicalRedirect (url: URL): string | undefined {
   const isWww = url.hostname === 'www.everglowmod.com'
   let path = url.pathname

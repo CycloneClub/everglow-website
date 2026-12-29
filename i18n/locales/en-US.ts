@@ -86,6 +86,13 @@ export default {
       more: 'More videos',
       watch: 'Watch',
       newTab: 'opens in a new tab',
+      titles: {
+        BV1ABQGBqEoW: 'Lantern Moon: Weapons Dropped by the Wave 15 Boss',
+        BV1M26zBdEpK: 'Everglow | The Lantern Moon Event Reworked',
+        BV1Qx4y1y7RA: 'Everglow Mod: New Content and Improved Effects',
+        BV1Wg4y1s7ja: 'Everglow | Weapon Updates: Clubs, Slingshots, and More',
+        BV1Me411N7sZ: 'Spellbooks Upgraded with the Crystal Skull',
+      },
     },
     lore: {
       eyebrow: 'Lore',

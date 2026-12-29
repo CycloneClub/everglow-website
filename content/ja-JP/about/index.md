@@ -1,6 +1,6 @@
 ---
 title: 'チーム紹介'
-description: 'Everglowを制作するDream Chaser Groupとコミュニティの紹介。'
+description: 'Everglowを制作するDream Chaser Groupの紹介、開発への参加方法、行動規範をご案内します。'
 date: '2024-10-12 09:51:11'
 ---
 
@@ -13,16 +13,6 @@ date: '2024-10-12 09:51:11'
 ### 開発に参加する
 
 開発参加の審査用QQグループ：710341368
-
-### お問い合わせ
-
-[Bilibili公式アカウント](https://space.bilibili.com/1079503056)
-
-## コミュニティ
-
-[ファン向けDiscordサーバー](https://discord.gg/pdXvp89Dbp)
-
-QQグループ：318736428
 
 ## 行動規範
 

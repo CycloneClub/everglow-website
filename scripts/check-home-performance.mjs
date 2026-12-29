@@ -8,10 +8,11 @@ if (!baseURL) { throw new Error('Set PERFORMANCE_TEST_URL to a production previe
 const staticPaths = new Set((await readdir('.output/public', { recursive: true }))
   .map(path => `/${path.replaceAll('\\', '/')}`)
   .filter(path => /^\/_i18n\/[^/]+\/[^/]+\/messages\.json$/.test(path)))
-assert.equal(staticPaths.size, 3, 'Build must prerender the three locale dictionaries')
+const homePaths = ['/', '/zh-hk', '/en-us', '/ja-jp', '/ko-kr', '/ru-ru']
+assert.equal(staticPaths.size, homePaths.length, 'Build must prerender every locale dictionary')
 const browser = await chromium.launch({ channel: process.env.PERFORMANCE_TEST_BROWSER || 'chrome', headless: true })
 try {
-  for (const path of ['/', '/zh-hk', '/en-us']) {
+  for (const path of homePaths) {
     const context = await browser.newContext({ viewport: { width: 1280, height: 900 } })
     const page = await context.newPage()
     const messages = []

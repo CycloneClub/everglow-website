@@ -1,6 +1,6 @@
 ---
 title: '팀 소개'
-description: 'Everglow를 만드는 Dream Chaser Group과 커뮤니티를 소개합니다.'
+description: 'Everglow를 만드는 Dream Chaser Group과 커뮤니티 행동 강령을 소개합니다.'
 date: '2024-10-12 09:51:11'
 ---
 
@@ -13,16 +13,6 @@ date: '2024-10-12 09:51:11'
 ### 개발에 참여하기
 
 개발 참여 심사용 QQ 그룹: 710341368
-
-### 연락처
-
-[Bilibili 공식 계정](https://space.bilibili.com/1079503056)
-
-## 커뮤니티
-
-[팬을 위한 Discord 서버](https://discord.gg/pdXvp89Dbp)
-
-QQ 그룹: 318736428
 
 ## 행동 강령
 

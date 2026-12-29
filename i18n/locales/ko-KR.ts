@@ -85,6 +85,13 @@ export default {
       'more': '동영상 더 보기',
       'watch': '시청하기',
       'newTab': '새 탭에서 열기',
+      'titles': {
+        BV1ABQGBqEoW: 'Lantern Moon 15번째 웨이브 보스 드롭 무기 소개',
+        BV1M26zBdEpK: '[Everglow] Lantern Moon 이벤트 개편',
+        BV1Qx4y1y7RA: 'Everglow 모드 신규 콘텐츠와 효과 개선',
+        BV1Wg4y1s7ja: '[Everglow] 최근 무기 업데이트 — 곤봉, 새총 등',
+        BV1Me411N7sZ: '수정 해골로 강화한 마법서',
+      },
     },
     'lore': {
       'eyebrow': '세계관',

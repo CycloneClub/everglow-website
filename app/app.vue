@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { siteLinks } from '#shared/data/links'
+import { isContentArticle, isLocalizedHome } from '#shared/utils/seo'
 
 const { locale, t } = useI18n()
 const route = useRoute()
@@ -34,7 +35,7 @@ const { data: contentPaths } = await useAsyncData('seo-content-paths', async () 
   return pages.flat().map(page => page.path)
 })
 const localeHeadLinks = computed(() => (i18nHead.value.link || []).filter((link) => {
-  if (!('hreflang' in link) || !/^(?:\/(?:zh-cn|zh-hk|en-us|ja-jp|ko-kr|ru-ru))?\/(?:news|docs)\/.+/.test(route.path)) {
+  if (!('hreflang' in link) || !isContentArticle(route.path)) {
     return true
   }
   const path = new URL(link.href, site.url).pathname.replace(/^\/zh-cn(?=\/)/, '').replace(/\/$/, '')
@@ -73,7 +74,7 @@ const ogImages = defineOgImage('Everglow.satori', {}, {
 
 // Reuse the generated URL (including its signature) instead of the schema
 // module's default homepage logo. Leave article image metadata independent.
-if (import.meta.server && ogImages?.[0] && ['/', '/en-us', '/zh-hk'].includes(route.path.replace(/\/$/, '') || '/')) {
+if (import.meta.server && ogImages?.[0] && isLocalizedHome(route.path)) {
   useSchemaOrg([
     defineWebPage({
       primaryImageOfPage: {
