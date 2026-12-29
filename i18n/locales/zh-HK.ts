@@ -47,6 +47,9 @@ export default {
           'zh-cn': '简体中文',
           'en-us': 'English',
           'zh-hk': '繁体中文',
+          'ja-jp': '日本語',
+          'ko-kr': '한국어',
+          'ru-ru': 'Русский',
         },
       },
     },
@@ -83,6 +86,13 @@ export default {
       more: '更多影片',
       watch: '觀看',
       newTab: '在新分頁開啟',
+      titles: {
+        BV1ABQGBqEoW: '燈籠月第 15 波首領掉落武器展示',
+        BV1M26zBdEpK: '【流光無際 | Everglow】燈籠月事件重製',
+        BV1Qx4y1y7RA: '流光無際 Mod：新內容與特效最佳化',
+        BV1Wg4y1s7ja: '【流光無際】近期武器更新：棍棒、彈弓及其他武器',
+        BV1Me411N7sZ: '用水晶顱骨升級後的魔法書',
+      },
     },
     'lore': {
       'eyebrow': '設定',

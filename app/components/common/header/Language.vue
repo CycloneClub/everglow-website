@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { Langs } from '#shared/types'
+import { isContentArticle } from '#shared/utils/seo'
 
 const { availableLocales } = useI18n()
 const app = useNuxtApp()
@@ -11,7 +12,7 @@ const languageLinks = computed(() => availableLocales.map(code => ({
   href: switchLocalePath(code),
 })).filter(({ href }) => {
   if (!href) { return false }
-  if (!/^(?:\/(?:zh-cn|zh-hk|en-us))?\/(?:news|docs)\/.+/.test(route.path)) { return true }
+  if (!isContentArticle(route.path)) { return true }
   const path = href.split(/[?#]/)[0].replace(/\/$/, '')
   return contentPaths.value?.includes(path) ?? false
 }))

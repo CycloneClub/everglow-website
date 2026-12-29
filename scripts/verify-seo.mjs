@@ -4,6 +4,8 @@ import { get as httpsGet } from 'node:https'
 import process from 'node:process'
 import { pathToFileURL } from 'node:url'
 
+const locales = [['', 'zh-CN'], ['/en-us', 'en-US'], ['/zh-hk', 'zh-HK'], ['/ja-jp', 'ja-JP'], ['/ko-kr', 'ko-KR'], ['/ru-ru', 'ru-RU']]
+
 function attributes (tag) {
   return Object.fromEntries([...tag.matchAll(/([\w:-]+)="([^"]*)"/g)].map(([, name, value]) => [name, value.replaceAll('&amp;', '&')]))
 }
@@ -12,7 +14,8 @@ function attributes (tag) {
 // actual image URLs before running JavaScript or interacting with the atlas.
 export async function verifyHomeImages (baseUrl) {
   const images = ['/images/atlas/town.png', '/images/atlas/kelp.png']
-  for (const [path, locale] of [['/', 'zh-CN'], ['/en-us', 'en-US'], ['/zh-hk', 'zh-HK']]) {
+  for (const [prefix, locale] of locales) {
+    const path = prefix || '/'
     const response = await fetch(new URL(path, baseUrl))
     assert.equal(response.status, 200)
     const html = await response.text()
@@ -52,7 +55,7 @@ export async function verifyHomeImages (baseUrl) {
 
 // Exercise the HTTP contract: missing content must not become indexable empty pages.
 export async function verifyDocumentationStatus (baseUrl) {
-  for (const prefix of ['', '/en-us', '/zh-hk']) {
+  for (const [prefix] of locales) {
     const validPath = prefix + '/docs/getting-started/installation'
     const valid = await fetch(new URL(validPath, baseUrl), { signal: AbortSignal.timeout(30_000) })
     assert.equal(valid.status, 200, validPath + ': existing installation guide remains available')
@@ -63,7 +66,8 @@ export async function verifyDocumentationStatus (baseUrl) {
       assert.equal(response.status, 404, path + ': missing documentation must return HTTP 404')
     }
   }
-  for (const path of ['/en-us/docs/mechanics/mission', '/zh-hk/docs/mechanics/mission', '/zh-cn/docs/guide/recipes']) {
+  const untranslated = locales.filter(([prefix]) => prefix).map(([prefix]) => `${prefix}/docs/mechanics/mission`)
+  for (const path of [...untranslated, '/zh-cn/docs/guide/recipes']) {
     const response = await fetch(new URL(path, baseUrl), { signal: AbortSignal.timeout(30_000) })
     assert.equal(response.status, 404, path + ': missing translations and legacy URLs must not serve empty pages')
   }
@@ -99,21 +103,22 @@ export async function verifySeo (baseUrl) {
     assert.ok(png.readUInt32BE(16) >= 112 && png.readUInt32BE(20) >= 112, 'logo must be at least 112 by 112 pixels')
   })
   await check('article headings and language navigation are present in server HTML', async () => {
-    for (const prefix of ['', '/en-us', '/zh-hk']) {
-      for (const path of ['/about', '/news/2025-06-30', '/news/2026-06-30', '/docs/getting-started/installation']) {
+    for (const [prefix] of locales) {
+      for (const path of ['/about', '/news/2025-06-30', '/news/2026-06-30', '/news/2026-12-31', '/docs/getting-started/installation']) {
         const html = await fetchText(`${prefix}${path}`)
         const headings = html.match(/<h1\b[\s\S]*?<\/h1>/g) || []
         assert.equal(headings.length, 1, `${prefix}${path}: one content heading`)
         assert.ok(!headings[0].includes('class="logo"'), 'site navigation must not supply the content heading')
         const links = (html.match(/<a\b[^>]*>/g) || []).map(attributes).filter(tag => tag.hreflang)
-        for (const [language, targetPrefix] of [['zh-cn', ''], ['en-us', '/en-us'], ['zh-hk', '/zh-hk']]) {
+        for (const [targetPrefix, targetLocale] of locales) {
+          const language = targetLocale.toLowerCase()
           assert.ok(links.some(link => link.hreflang === language && link.href === `${targetPrefix}${path}`), `${prefix}${path}: crawlable ${language} link`)
         }
       }
     }
     const untranslated = await fetchText('/docs/mechanics/mission')
     const links = (untranslated.match(/<a\b[^>]*>/g) || []).map(attributes).filter(tag => tag.hreflang)
-    assert.ok(!links.some(link => ['en-us', 'zh-hk'].includes(link.hreflang)), 'do not link to missing translations')
+    assert.ok(links.every(link => link.hreflang === 'zh-cn'), 'do not link to missing translations')
   })
   await check('legacy Simplified Chinese URLs redirect to unprefixed pages', async () => {
     for (const [from, to] of [
@@ -135,7 +140,7 @@ export async function verifySeo (baseUrl) {
     }
   })
   await check('homepage stays stable across language preferences', async () => {
-    for (const language of ['en-US', 'zh-HK', 'zh-CN']) {
+    for (const [, language] of locales) {
       const response = await fetch(new URL('/', baseUrl), {
         redirect: 'manual', headers: { 'accept-language': language, 'cookie': 'i18n_redirected=en-us' },
       })
@@ -145,7 +150,7 @@ export async function verifySeo (baseUrl) {
   })
   await check('documentation returns real HTTP status codes', () => verifyDocumentationStatus(baseUrl))
   await check('localized homepage aliases permanently redirect to their canonical pages', async () => {
-    for (const locale of ['en-us', 'zh-hk']) {
+    for (const locale of ['en-us', 'zh-hk', 'ja-jp', 'ko-kr', 'ru-ru']) {
       const response = await fetch(new URL(`/${locale}/?ref=search&value=%2F`, baseUrl), { redirect: 'manual' })
       assert.equal(response.status, 301)
       assert.equal(response.headers.get('location'), `/${locale}?ref=search&value=%2F`)
@@ -184,7 +189,7 @@ export async function verifySeo (baseUrl) {
     assert.match((await fetchText('/indexnow-key.txt')).trim(), /^[a-z0-9-]{8,128}$/i)
     assert.ok(Object.keys(manifest.pages).length > 12)
   })
-  for (const [prefix, locale] of [['', 'zh-CN'], ['/en-us', 'en-US'], ['/zh-hk', 'zh-HK']]) {
+  for (const [prefix, locale] of locales) {
     const home = await fetchText(`${prefix}/`)
     const description = html => (html.match(/<meta\b[^>]*>/g) || []).map(attributes).find(tag => tag.name === 'description')?.content
     await check(`${locale} site aliases`, () => {
@@ -207,7 +212,7 @@ export async function verifySeo (baseUrl) {
           assert.equal(new URL(link.href).origin, siteOrigin)
           assert.ok(new URL(link.href).pathname.replace(/\/$/, '').endsWith(path), `${path}: all alternatives, including x-default, must refer to this page`)
         }
-        for (const language of ['zh-CN', 'zh-HK', 'en-US']) {
+        for (const [, language] of locales) {
           const matches = links.filter(link => link.hreflang.toLowerCase() === language.toLowerCase())
           assert.equal(matches.length, 1, `${path}: one alternate for ${language}`)
           assert.ok(new URL(matches[0].href).pathname.replace(/\/$/, '').endsWith(path), `${path}: alternate must refer to the same content`)
@@ -247,8 +252,12 @@ export async function verifySeo (baseUrl) {
         const url = new URL(match[1].match(/<loc>([^<]+)<\/loc>/)[1])
         const lastmod = match[1].match(/<lastmod>([^<]+)<\/lastmod>/)?.[1]
         const expected = manifest?.pages[url.pathname]?.lastmod
-        assert.ok(expected, `${url.pathname}: tracked source date`)
-        assert.equal(Date.parse(lastmod), Date.parse(expected), `${url.pathname}: sitemap must use source date`)
+        if (expected) {
+          assert.equal(Date.parse(lastmod), Date.parse(expected), `${url.pathname}: sitemap must use source date`)
+        } else {
+          assert.ok(manifest?.pages[url.pathname], `${url.pathname}: source must be in the manifest`)
+          assert.equal(lastmod, undefined, `${url.pathname}: uncommitted new pages must not invent source dates`)
+        }
       }
     })
     await check(`${locale} article structured data`, async () => {
@@ -260,7 +269,8 @@ export async function verifySeo (baseUrl) {
       const article = articles[0]
       assert.ok(article.headline?.includes('2025'))
       assert.ok(Number.isFinite(Date.parse(article.datePublished)))
-      assert.equal(Date.parse(article.dateModified), Date.parse(manifest?.pages[path]?.lastmod))
+      const expectedModified = manifest?.pages[path]?.lastmod
+      if (expectedModified) { assert.equal(Date.parse(article.dateModified), Date.parse(expectedModified)) } else { assert.equal(article.dateModified, undefined) }
       assert.ok(article.author, 'article must identify its author')
       assert.ok(article.image, 'article cover must be represented')
       assert.ok(html.includes('2025-06-30_FurnaceArea.png'))
@@ -270,7 +280,7 @@ export async function verifySeo (baseUrl) {
     const html = await fetchText('/docs/mechanics/mission')
     const links = (html.match(/<link\b[^>]*>/g) || []).map(attributes).filter(tag => tag.hreflang)
     assert.ok(links.some(link => link.hreflang === 'zh-CN'))
-    assert.ok(!links.some(link => /^(?:en(?:-US)?|zh-HK)$/i.test(link.hreflang)))
+    assert.ok(!links.some(link => /^(?:en(?:-US)?|zh-HK|ja(?:-JP)?|ko(?:-KR)?|ru(?:-RU)?)$/i.test(link.hreflang)))
   })
   assert.equal(failures.length, 0, failures.join('\n'))
 }

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { siteLinks } from '#shared/data/links'
+import { isContentArticle, isLocalizedHome } from '#shared/utils/seo'
 
 const { locale, t } = useI18n()
 const route = useRoute()
@@ -27,14 +28,14 @@ useSchemaOrg([
 // The router knows each locale's catch-all route even when its translation
 // does not exist. Keep alternate links limited to actual content pages.
 const { data: contentPaths } = await useAsyncData('seo-content-paths', async () => {
-  const collections = ['news', 'news_en', 'news_hk', 'docs', 'docs_en', 'docs_hk'] as const
+  const collections = ['news', 'news_en', 'news_hk', 'news_ja', 'news_ko', 'news_ru', 'docs', 'docs_en', 'docs_hk', 'docs_ja', 'docs_ko', 'docs_ru'] as const
   const pages = await Promise.all(collections.map(collection =>
     queryCollection(collection).select('path').all(),
   ))
   return pages.flat().map(page => page.path)
 })
 const localeHeadLinks = computed(() => (i18nHead.value.link || []).filter((link) => {
-  if (!('hreflang' in link) || !/^(?:\/(?:zh-cn|zh-hk|en-us))?\/(?:news|docs)\/.+/.test(route.path)) {
+  if (!('hreflang' in link) || !isContentArticle(route.path)) {
     return true
   }
   const path = new URL(link.href, site.url).pathname.replace(/^\/zh-cn(?=\/)/, '').replace(/\/$/, '')
@@ -73,7 +74,7 @@ const ogImages = defineOgImage('Everglow.satori', {}, {
 
 // Reuse the generated URL (including its signature) instead of the schema
 // module's default homepage logo. Leave article image metadata independent.
-if (import.meta.server && ogImages?.[0] && ['/', '/en-us', '/zh-hk'].includes(route.path.replace(/\/$/, '') || '/')) {
+if (import.meta.server && ogImages?.[0] && isLocalizedHome(route.path)) {
   useSchemaOrg([
     defineWebPage({
       primaryImageOfPage: {

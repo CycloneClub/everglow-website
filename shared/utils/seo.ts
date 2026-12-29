@@ -14,6 +14,14 @@ export function seoPath (path: string): string {
   return path.replace(/^\/zh-cn(?=\/|$)/, '').replace(/\/$/, '') || '/'
 }
 
+export function isLocalizedHome (path: string): boolean {
+  return /^\/(?:zh-cn|zh-hk|en-us|ja-jp|ko-kr|ru-ru)?\/?$/.test(path)
+}
+
+export function isContentArticle (path: string): boolean {
+  return /^(?:\/(?:zh-cn|zh-hk|en-us|ja-jp|ko-kr|ru-ru))?\/(?:news|docs)\/.+/.test(path)
+}
+
 export function canonicalRedirect (url: URL): string | undefined {
   const isWww = url.hostname === 'www.everglowmod.com'
   let path = url.pathname
@@ -21,7 +29,7 @@ export function canonicalRedirect (url: URL): string | undefined {
     // Keep historical Chinese links local, including paths with extra slashes.
     path = path.slice('/zh-cn'.length).replace(/^\/+/, '/') || '/'
   }
-  if (/^\/(?:en-us|zh-hk)\/+$/.test(path)) {
+  if (/^\/(?:en-us|zh-hk|ja-jp|ko-kr|ru-ru)\/+$/.test(path)) {
     path = path.replace(/\/+$/, '')
   }
   if (isWww) { return `https://everglowmod.com${path}${url.search}` }

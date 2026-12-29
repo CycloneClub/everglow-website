@@ -1,4 +1,4 @@
-import { seoPath } from '#shared/utils/seo'
+import { isLocalizedHome, seoPath } from '#shared/utils/seo'
 import { atlasDetailImageSources, atlasLayers } from '../../app/data/world-atlas'
 
 export default defineNitroPlugin((nitroApp) => {
@@ -7,7 +7,7 @@ export default defineNitroPlugin((nitroApp) => {
     for (const entry of context.urls) {
       const path = seoPath(new URL(entry.loc, 'https://everglowmod.com').pathname)
       if (dates[path]) { entry.lastmod = dates[path] }
-      if (['/', '/en-us', '/zh-hk'].includes(path)) {
+      if (isLocalizedHome(path)) {
         const origin = new URL(entry.loc, 'https://everglowmod.com').origin
         const images = (entry.images || []).map(image => ({ ...image, loc: new URL(image.loc, origin).href }))
         for (const src of atlasLayers.flatMap(layer => [layer.landscape, ...layer.details.flatMap(atlasDetailImageSources)])) {
