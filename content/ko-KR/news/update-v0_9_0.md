@@ -35,53 +35,6 @@ date: '2026-12-31 13:10:21'
 
 ---
 
-## 목차
-
-- [시작하기 전에](#시작하기-전에)
-  - [업데이트 한눈에 보기](#업데이트-한눈에-보기)
-  - [Yggdrasil에 어떻게 들어가나요?](#yggdrasil에-어떻게-들어가나요)
-- [Yggdrasil Town](#yggdrasil-town)
-  - [Yggdrasil World Pylon](#yggdrasil-world-pylon)
-  - [파일런 네트워크](#파일런-네트워크)
-  - [Yggdrasil Furnace Area](#yggdrasil-furnace-area)
-- [바이옴](#바이옴)
-  - [Jellyball Hotbed](#jellyball-hotbed)
-  - [Tangled Submine](#tangled-submine)
-  - [Lampwood Forest](#lampwood-forest)
-  - [Twilight Forest](#twilight-forest)
-- [메인 퀘스트와 보스 보상](#메인-퀘스트와-보스-보상)
-  - [King Jelly Ball](#king-jelly-ball)
-  - [Stone Cage of Challenges와 Squamous Shell](#stone-cage-of-challenges와-squamous-shell)
-- [마을 퀘스트](#마을-퀘스트)
-  - [Town Access Card](#town-access-card)
-  - [The Lost Miner](#the-lost-miner)
-  - [기타 의뢰](#기타-의뢰)
-- [장비와 아이템](#장비와-아이템)
-  - [광석](#광석)
-  - [이동용 아이템](#이동용-아이템)
-  - [포션](#포션)
-  - [영구 강화](#영구-강화)
-- [Myth](#myth)
-  - [Everglowing Cocoon](#everglowing-cocoon)
-  - [Tusk Tableland](#tusk-tableland)
-  - [Lantern Moon](#lantern-moon)
-- [새로운 무기 종류](#새로운-무기-종류)
-  - [새총과 팽이](#새총과-팽이)
-  - [곤봉](#곤봉)
-  - [레이피어](#레이피어)
-- [마법서 강화](#마법서-강화)
-- [기본 게임의 적에게 추가된 전리품](#기본-게임의-적에게-추가된-전리품)
-- [주 세계의 새로운 지형](#주-세계의-새로운-지형)
-- [음식과 주방](#음식과-주방)
-  - [포만도와 갈증](#포만도와-갈증)
-  - [주방](#주방)
-- [원소 피해](#원소-피해)
-- [기타 기능](#기타-기능)
-- [기타 변경 사항 및 오류 수정](#기타-변경-사항-및-오류-수정)
-- [문제 신고](#문제-신고)
-
----
-
 ## Yggdrasil Town
 
 ### Yggdrasil World Pylon

@@ -34,53 +34,6 @@ In the main world, press **M** to open the map and look for the **Yggdrasil Worl
 
 ---
 
-## Contents
-
-- [Before You Start](#before-you-start)
-  - [What’s New](#whats-new)
-  - [How Do I Enter Yggdrasil?](#how-do-i-enter-yggdrasil)
-- [Yggdrasil Town](#yggdrasil-town)
-  - [Yggdrasil World Pylon](#yggdrasil-world-pylon)
-  - [Pylon Network](#pylon-network)
-  - [Yggdrasil Furnace Area](#yggdrasil-furnace-area)
-- [Biomes](#biomes)
-  - [Jellyball Hotbed](#jellyball-hotbed)
-  - [Tangled Submine](#tangled-submine)
-  - [Lampwood Forest](#lampwood-forest)
-  - [Twilight Forest](#twilight-forest)
-- [Main Story and Boss Rewards](#main-story-and-boss-rewards)
-  - [King Jelly Ball](#king-jelly-ball)
-  - [Stone Cage of Challenges and the Squamous Shell](#stone-cage-of-challenges-and-the-squamous-shell)
-- [Town Quests](#town-quests)
-  - [Town Access Card](#town-access-card)
-  - [The Lost Miner](#the-lost-miner)
-  - [Other Requests](#other-requests)
-- [Equipment and Items](#equipment-and-items)
-  - [Ores](#ores)
-  - [Mobility Items](#mobility-items)
-  - [Potions](#potions)
-  - [Permanent Upgrades](#permanent-upgrades)
-- [Myth](#myth)
-  - [Everglowing Cocoon](#everglowing-cocoon)
-  - [Tusk Tableland](#tusk-tableland)
-  - [Lantern Moon](#lantern-moon)
-- [New Weapon Types](#new-weapon-types)
-  - [Slingshots and Gyroscopes](#slingshots-and-gyroscopes)
-  - [Clubs](#clubs)
-  - [Stabbing Swords](#stabbing-swords)
-- [Spellbook Enhancements](#spellbook-enhancements)
-- [New Drops from Vanilla Enemies](#new-drops-from-vanilla-enemies)
-- [New Terrain in the Main World](#new-terrain-in-the-main-world)
-- [Food and Cooking](#food-and-cooking)
-  - [Satiety and Thirst](#satiety-and-thirst)
-  - [Kitchen](#kitchen)
-- [Elemental Damage](#elemental-damage)
-- [Other Features](#other-features)
-- [Other Changes and Fixes](#other-changes-and-fixes)
-- [Reporting Issues](#reporting-issues)
-
----
-
 ## Yggdrasil Town
 
 ### Yggdrasil World Pylon
