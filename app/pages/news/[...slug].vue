@@ -264,7 +264,8 @@ const clearPageAnchor = () => {
           top: var(--header-height);
           position: sticky;
           backdrop-filter: blur(8px);
-          max-height: calc(100vh - var(--header-height));
+          overflow-y: auto;
+          max-height: calc(100dvh - var(--header-height));
 
           margin: 0;
           padding: 0;

@@ -35,53 +35,6 @@ date: '2026-12-31 13:10:21'
 
 ---
 
-## 目次
-
-- [冒険に出る前に](#冒険に出る前に)
-  - [更新内容の概要](#更新内容の概要)
-  - [Yggdrasilへの行き方](#yggdrasilへの行き方)
-- [Yggdrasil Town](#yggdrasil-town)
-  - [Yggdrasil World Pylon](#yggdrasil-world-pylon)
-  - [パイロンネットワーク](#パイロンネットワーク)
-  - [Yggdrasil Furnace Area](#yggdrasil-furnace-area)
-- [バイオーム](#バイオーム)
-  - [Jellyball Hotbed](#jellyball-hotbed)
-  - [Tangled Submine](#tangled-submine)
-  - [Lampwood Forest](#lampwood-forest)
-  - [Twilight Forest](#twilight-forest)
-- [メインストーリーとボスの報酬](#メインストーリーとボスの報酬)
-  - [King Jelly Ball](#king-jelly-ball)
-  - [Stone Cage of ChallengesとSquamous Shell](#stone-cage-of-challengesとsquamous-shell)
-- [町のクエスト](#町のクエスト)
-  - [Town Access Card](#town-access-card)
-  - [The Lost Miner](#the-lost-miner)
-  - [その他の依頼](#その他の依頼)
-- [装備とアイテム](#装備とアイテム)
-  - [鉱石](#鉱石)
-  - [移動用アイテム](#移動用アイテム)
-  - [ポーション](#ポーション)
-  - [永続強化](#永続強化)
-- [Myth](#myth)
-  - [Everglowing Cocoon](#everglowing-cocoon)
-  - [Tusk Tableland](#tusk-tableland)
-  - [Lantern Moon](#lantern-moon)
-- [新しい武器種](#新しい武器種)
-  - [スリングショットと独楽](#スリングショットと独楽)
-  - [棍棒](#棍棒)
-  - [レイピア](#レイピア)
-- [魔法書の強化](#魔法書の強化)
-- [バニラの敵の新しいドロップ品](#バニラの敵の新しいドロップ品)
-- [メインワールドの新しい地形](#メインワールドの新しい地形)
-- [食べ物とキッチン](#食べ物とキッチン)
-  - [満腹度と喉の渇き](#満腹度と喉の渇き)
-  - [キッチン](#キッチン)
-- [元素ダメージ](#元素ダメージ)
-- [その他の機能](#その他の機能)
-- [その他の調整と修正](#その他の調整と修正)
-- [不具合の報告](#不具合の報告)
-
----
-
 ## Yggdrasil Town
 
 ### Yggdrasil World Pylon
